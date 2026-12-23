@@ -1,0 +1,11 @@
+/* Member 1 : Login, Sign Up, Forgot Password, Profile */
+
+/* short forms are easier to read in one narrow column */
+#loginForm,
+#questionForm{
+    max-width: 440px;
+}
+
+#loginForm .fields{
+    grid-template-columns: 1fr;
+}
