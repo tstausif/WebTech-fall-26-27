@@ -1,0 +1,5 @@
+# The private folders each have their own .htaccess. These are the leftovers.
+<FilesMatch "(?i)\.md[. ]*$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 "(?i)/\.git"

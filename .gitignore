@@ -1,0 +1,12 @@
+# Settings that are different on each computer
+config/local.php
+
+# Editors and systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Tools
+node_modules/
+*.log

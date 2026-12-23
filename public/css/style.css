@@ -1,0 +1,497 @@
+/* Shared by every page. Styles for one member's pages go in auth.css, workout.css, nutrition.css or site.css. */
+
+:root{
+    /* turquoise and navy are the exact colours of the logo */
+    --turquoise: #00ced1;
+    --navy: #0e283c;
+    --mist: #e3f5f6;
+    --line: #b9cdd6;
+    --slate: #47606f;
+    --red: #c4202f;
+    --green: #17703c;
+
+    /* weight plates: one colour for each kind of workout */
+    --cardio: #1f5fbf;
+    --strength: #d3283a;
+    --flexibility: #f2b705;
+
+    color-scheme: light;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+/* Bahnschrift comes with Windows, DIN Alternate with macOS. No download needed. */
+body{
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    font: 17px/1.5 Bahnschrift, "DIN Alternate", "Segoe UI", Roboto, sans-serif;
+    color: var(--navy);
+    background-color: white;
+}
+
+[hidden]{
+    display: none !important;
+}
+
+/* ---------- side menu ---------- */
+
+.side{
+    padding: 24px 16px 40px;
+    background-color: var(--turquoise);
+}
+
+#logo{
+    display: block;
+    width: 148px;
+    height: 148px;
+    margin-bottom: 20px;
+}
+
+#menuButton{
+    display: none;
+}
+
+.topnav p{
+    margin: 20px 0 4px;
+    padding-left: 12px;
+    font-weight: 700;
+}
+
+.topnav ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* a group with one page has no heading, only a gap above it */
+.topnav p + ul + ul{
+    margin-top: 20px;
+}
+
+.topnav a{
+    display: block;
+    padding: 5px 12px;
+    color: var(--navy);
+    text-decoration: none;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.topnav a:hover{
+    background-color: rgb(255 255 255 / 45%);
+}
+
+.topnav a[aria-current]{
+    color: white;
+    background-color: var(--navy);
+}
+
+#logout{
+    margin-top: 20px;
+    text-decoration: underline;
+}
+
+/* ---------- page ---------- */
+
+main{
+    width: 100%;
+    max-width: 1080px;
+    padding: 40px clamp(20px, 4vw, 56px) 72px;
+}
+
+h1{
+    max-width: 28ch;
+    text-wrap: balance;
+    margin: 0 0 28px;
+    font-size: clamp(34px, 4.6vw, 54px);
+    font-weight: 700;
+    font-stretch: 75%;
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+}
+
+h2,
+legend{
+    padding: 0;
+    font-size: 25px;
+    font-weight: 700;
+    font-stretch: 75%;
+    line-height: 1.2;
+}
+
+h2{
+    margin: 40px 0 8px;
+}
+
+legend{
+    margin-bottom: 14px;
+}
+
+p{
+    max-width: 68ch;
+    margin: 0 0 16px;
+}
+
+a{
+    color: var(--navy);
+    text-underline-offset: 3px;
+}
+
+:focus-visible{
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+/* a form beside its list. One column when there is no room. */
+.split{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 32px 48px;
+    align-items: start;
+}
+
+/* ---------- forms ---------- */
+
+fieldset{
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 0;
+    border: none;
+}
+
+form > fieldset:last-child{
+    margin-bottom: 0;
+}
+
+/* A form to fill in has a tinted background. A list you only tick rows in has none. */
+form{
+    max-width: 640px;
+    margin-bottom: 32px;
+    padding: 24px;
+    background-color: var(--mist);
+}
+
+form:has(.list){
+    max-width: none;
+    padding: 0;
+    background: none;
+}
+
+.fields{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 16px 20px;
+}
+
+.field > label:first-child,
+.field > .label{
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+/* a group of choices, or a long text, takes the full width */
+.field.wide,
+.field[role="group"],
+.field:has(textarea){
+    grid-column: 1 / -1;
+}
+
+.value{
+    overflow-wrap: anywhere;
+}
+
+input,
+select,
+textarea{
+    font: inherit;
+    color: inherit;
+}
+
+input:not([type="radio"], [type="checkbox"], [type="submit"], [type="reset"], [type="button"]),
+select,
+textarea{
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: 8px 12px;
+    background-color: white;
+    border: 1px solid #6f8896;
+    border-radius: 4px;
+}
+
+textarea{
+    height: 130px;
+    resize: vertical;
+}
+
+::placeholder{
+    color: #5d7584;
+    opacity: 1;
+}
+
+input[type="radio"],
+input[type="checkbox"]{
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    vertical-align: -3px;
+    accent-color: var(--navy);
+}
+
+/* choices: the whole box can be clicked */
+.field[role="group"] > label{
+    display: inline-block;
+    margin: 0 6px 8px 0;
+    padding: 8px 14px 8px 10px;
+    background-color: white;
+    border: 1px solid #6f8896;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.field[role="group"] > label:has(:checked){
+    background-color: var(--turquoise);
+    border-color: var(--navy);
+}
+
+/* ---------- buttons ---------- */
+
+.button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"]{
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    padding: 10px 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: white;
+    text-decoration: none;
+    background-color: var(--navy);
+    border: 1px solid var(--navy);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.button:hover,
+input[type="submit"]:hover{
+    background-color: #1d4a6b;
+}
+
+/* second choice: outline only */
+.button.quiet,
+input[type="reset"],
+input[type="button"]{
+    color: var(--navy);
+    background-color: transparent;
+}
+
+.button.quiet:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover{
+    background-color: white;
+    box-shadow: inset 0 0 0 1px var(--navy);
+}
+
+input[type="submit"].danger{
+    background-color: var(--red);
+    border-color: var(--red);
+}
+
+input[type="submit"].danger:hover{
+    background-color: #9c1623;
+}
+
+input:disabled{
+    opacity: 0.5;
+    cursor: default;
+}
+
+input[type="button"].small{
+    margin: 0;
+    padding: 4px 14px;
+}
+
+/* ---------- messages ---------- */
+
+.error,
+.message{
+    font-weight: 700;
+    color: var(--red);
+}
+
+.error{
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+}
+
+.error:empty,
+.message:empty{
+    display: none;
+}
+
+.message:not(.bad){
+    color: var(--green);
+}
+
+.result{
+    font-size: 21px;
+}
+
+/* ---------- tables ---------- */
+
+.list{
+    width: 100%;
+    margin-bottom: 16px;
+    border-collapse: collapse;
+}
+
+.list th,
+.list td{
+    padding: 10px 16px 10px 0;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--line);
+}
+
+.list th{
+    overflow-wrap: normal;
+    border-bottom: 2px solid var(--navy);
+}
+
+.list td:last-child{
+    padding-right: 0;
+}
+
+.list tbody tr:has(:checked){
+    background-color: var(--mist);
+}
+
+/* ---------- facts: a name, its value, and sometimes a link ---------- */
+
+.facts{
+    max-width: 760px;
+    margin: 0 0 40px;
+}
+
+.facts > div{
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) auto;
+    gap: 4px 20px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.facts dd{
+    margin: 0;
+}
+
+.facts dt{
+    color: var(--slate);
+}
+
+/* ---------- weight plates: the bar on the home page and the workout list ---------- */
+
+.plate{
+    display: inline-block;
+    width: 8px;
+    height: 24px;
+    vertical-align: middle;
+    border-radius: 3px;
+}
+
+.plate.cardio{ background-color: var(--cardio); }
+.plate.strength{ background-color: var(--strength); }
+.plate.flexibility{ background-color: var(--flexibility); }
+
+/* ---------- small screens: the menu goes to the top ---------- */
+
+@media (max-width: 820px){
+    body{
+        display: block;
+    }
+
+    .side{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 16px;
+    }
+
+    #logo{
+        width: 64px;
+        height: 64px;
+        margin: 0;
+    }
+
+    #menuButton{
+        display: block;
+        padding: 10px 20px;
+        font: inherit;
+        font-weight: 700;
+        color: white;
+        background-color: var(--navy);
+        border: none;
+        border-radius: 4px;
+    }
+
+    .topnav{
+        display: none;
+        width: 100%;
+        padding-bottom: 16px;
+    }
+
+    .topnav.open{
+        display: block;
+    }
+
+    .topnav a{
+        padding: 10px 12px;
+    }
+
+    main{
+        padding-top: 28px;
+    }
+}
+
+@media (max-width: 600px){
+    form{
+        padding: 18px;
+    }
+
+    /* wide tables scroll inside their own box */
+    fieldset:has(.list){
+        overflow-x: auto;
+    }
+
+    .list{
+        font-size: 15px;
+    }
+
+    .list th,
+    .list td{
+        padding-right: 10px;
+        overflow-wrap: break-word;
+    }
+
+    input[type="button"].small{
+        padding: 6px 10px;
+    }
+
+    .facts > div{
+        grid-template-columns: 1fr auto;
+    }
+
+    .facts dt{
+        grid-column: 1 / -1;
+    }
+}
