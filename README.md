@@ -22,7 +22,7 @@ If your MySQL has a password, copy `config/local.example.php` to `config/local.p
 ## Guides
 
 - [PROJECT_GUIDE.md](PROJECT_GUIDE.md): how the project is built, who owns which files, how to add a page, design rules
-- [GIT_GUIDE.md](GIT_GUIDE.md): how to push and merge from different GitHub accounts
+- 
 
 ## Test
 
