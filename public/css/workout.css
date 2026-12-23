@@ -1,0 +1,51 @@
+/* Member 2 : Workout, Fitness Goals, Schedule, Workout History */
+
+.catalog{
+    margin-bottom: 20px;
+}
+
+/* the message is about the list, so it sits close to it */
+.catalog + .error{
+    margin: -12px 0 16px;
+}
+
+/* one line for each workout. The whole line can be clicked. */
+.catalog label{
+    display: grid;
+    grid-template-columns: 18px 8px minmax(0, 1fr) minmax(0, 1fr) 116px;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 6px;
+    padding: 12px 14px;
+    background-color: white;
+    border: 1px solid #6f8896;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.catalog label:has(:checked){
+    background-color: var(--turquoise);
+    border-color: var(--navy);
+}
+
+@media (max-width: 600px){
+    .catalog label{
+        grid-template-columns: 18px 8px 1fr;
+        row-gap: 2px;
+    }
+
+    .catalog .plate{
+        grid-row: 1 / span 3;
+        grid-column: 2;
+        height: 100%;
+    }
+
+    .catalog input{
+        grid-row: 1 / span 3;
+    }
+
+    .catalog b,
+    .catalog span{
+        grid-column: 3;
+    }
+}
