@@ -1,0 +1,63 @@
+/* Member 3 : Meal, Meal History, Calorie Calculator, Water Tracker, Meal Ideas */
+
+/* meal types, calories and dates stay on one line, long food names wrap */
+#mealIdeas td:nth-child(odd),
+#ideaRows td:nth-child(even),
+#mealRows td:is(:nth-child(2), :nth-child(4), :nth-child(5)){
+    white-space: nowrap;
+}
+
+#filterForm{
+    max-width: 440px;
+}
+
+#filterForm input[type="date"]{
+    margin-bottom: 16px;
+}
+
+/* calories eaten out of the daily target */
+#mealBar{
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: 14px;
+    border: none;
+    background-color: var(--line);
+    accent-color: var(--navy);
+}
+
+#mealBar::-webkit-progress-bar{ background-color: var(--line); }
+#mealBar::-webkit-progress-value{ background-color: var(--navy); }
+#mealBar::-moz-progress-bar{ background-color: var(--navy); }
+
+/* one drinking glass for each 250 ml */
+.glasses{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.glasses:empty{
+    display: none;
+}
+
+.glass{
+    width: 34px;
+    height: 46px;
+    padding: 3px 3px 4px;
+    background-color: var(--navy);
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+
+.glass::before{
+    content: "";
+    display: block;
+    height: 100%;
+    background-color: white;
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+
+.glass.full::before{
+    background: linear-gradient(white 22%, var(--turquoise) 22%);
+}
