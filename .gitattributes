@@ -1,0 +1,4 @@
+# Same line endings for every teammate. Without this, one save on another computer
+# can mark every line as changed and cause a conflict in the whole file.
+* text=auto eol=lf
+*.png binary
